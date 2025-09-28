@@ -1,0 +1,258 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  display: flex;                 /* включаем flexbox */
+  justify-content: space-between;/* логотип слева, ссылки справа */
+  align-items: center;           /* по вертикали по центру */
+  padding: 10px 20px;
+  background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #2c2c2c;
+}
+
+.nav-links a {
+  margin-left: 20px;             /* расстояние между ссылками */
+  text-decoration: none;
+  color: #2c2c2c;
+  font-weight: bold;
+}
+
+.nav-links a:hover {
+  color: #6c5ce7;
+}
+
+/*для таск1*/
+/* ===== Task 1: Cards ===== */
+.card-container {
+  display: flex;          /* карточки в ряд */
+  justify-content: center;/* выравнивание по центру */
+  gap: 20px;              /* расстояние между карточками */
+  margin: 30px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 20px;
+  width: 250px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s; /* плавный hover */
+}
+
+.card img {
+  width: 100%;            /* картинка растягивается на ширину карточки */
+  border-radius: 8px;
+}
+
+.card button {
+  margin-top: 10px;
+  padding: 10px 15px;
+  background: #6c5ce7;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.card button:hover {
+  background: #341f97;     /* меняем цвет при наведении */
+}
+
+.card:hover {
+  transform: translateY(-5px); /* карточка чуть поднимается */
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2); /* тень сильнее */
+}
+
+/*Task 2: Grid Layout*/
+/* ===== Task 2: Grid Layout ===== */
+.grid-container {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+}
+
+
+.header {
+  grid-area: header;
+  background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+  text-align: center;
+  padding: 10px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.sidebar {
+  grid-area: sidebar;
+  background: #f1f1f1;
+  padding: 20px;
+}
+
+.sidebar ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.sidebar a {
+  text-decoration: none;
+  color: black;
+}
+
+.sidebar a:hover {
+  color: #6c5ce7;
+}
+
+
+.sidebar li {
+  margin: 10px 0;
+}
+
+.main {
+  grid-area: main;
+  background: #ffffff;
+  padding: 20px;
+}
+
+.footer {
+  grid-area: footer;
+  background: linear-gradient(to right, #a6c1ee, #fbc2eb);
+  text-align: center;
+  padding: 15px;
+  position: fixed;   /* фиксируем футер */
+  bottom: 0;         /* прижимаем к низу */
+  left: 0;
+  width: 100%;       /* на всю ширину */
+}
+
+/* ===== Task 3: Gallery ===== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 колонки */
+  gap: 15px;
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.gallery-item img {
+  width: 100%;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1); /* увеличение */
+}
+
+.caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.gallery-item:hover .caption {
+  opacity: 1; /* подпись появляется при наведении */
+}
+
+/* ===== Task 4: Portfolio Page ===== */
+.portfolio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+  padding: 15px 30px;
+}
+
+.portfolio-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* левая часть шире */
+  gap: 20px;
+  padding: 20px;
+}
+
+.projects {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.project-card {
+  display: flex;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+.project-card img {
+  width: 150px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-content button {
+  margin-top: 10px;
+  padding: 10px 15px;
+  background: #6c5ce7;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.card-content button:hover {
+  background: #341f97;
+}
+
+.info {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.portfolio-footer {
+  text-align: center;
+  background: linear-gradient(to right, #a6c1ee, #fbc2eb);
+  padding: 15px;
+  margin-top: 20px;
+}
+
+
+
